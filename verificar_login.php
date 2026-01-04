@@ -19,8 +19,12 @@ if (isset($_POST)) {
         ON p.id_profesor = a.id_profesor
     LEFT JOIN cargo c 
         ON a.id_cargo = c.id_cargo
-    WHERE u.usuario = '$usuario';";
-    $fetch_query_run = mysqli_query($conn, $fetch_query);
+    WHERE u.usuario = ?;";
+
+    $stmt = mysqli_prepare($conn, $fetch_query);
+    mysqli_stmt_bind_param($stmt, "s", $usuario);
+    mysqli_stmt_execute($stmt);
+    $fetch_query_run = mysqli_stmt_get_result($stmt);
     $row = mysqli_fetch_array($fetch_query_run);
     if (mysqli_num_rows($fetch_query_run) > 0 && $row['contrasena'] == $contrasena) {
         $_SESSION['id_usuario'] = $row['id_usuario'];
